@@ -1,0 +1,35 @@
+{
+  "name": "sidequest",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "hub": "node src/hub/server.js",
+    "test": "node scripts/test-core.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "icons": "node scripts/icons.mjs",
+    "android:assets": "node scripts/android-assets.mjs",
+    "desktop:pack": "node scripts/pack-desktop.mjs",
+    "build:duo": "node scripts/build-duo.mjs",
+    "test:duo": "node scripts/test-duo.mjs",
+    "test:desktop": "node scripts/test-desktop.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "jsqr": "^1.4.0",
+    "lucide-static": "^1.88.0",
+    "playwright-core": "^1.65.2",
+    "preact": "^10.29.8",
+    "qrcode-generator": "^2.0.4"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@electron/packager": "^20.3.1"
+  }
+}

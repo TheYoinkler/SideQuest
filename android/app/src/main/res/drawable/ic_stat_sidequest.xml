@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notification icon: the SideQuest route and flag as a white silhouette -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M11,47a6,6 0,1 1,12 0a6,6 0,1 1,-12 0z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M21.5,37.5a3,3 0,1 1,6 0a3,3 0,1 1,-6 0z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M29,30a3,3 0,1 1,6 0a3,3 0,1 1,-6 0z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M34.5,22.8a3,3 0,1 1,6 0a3,3 0,1 1,-6 0z" />
+    <path
+        android:pathData="M44,12 V35"
+        android:strokeWidth="5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M46,10.5 H57.5 L53.4,16.9 L57.5,23.3 H46 Z" />
+</vector>

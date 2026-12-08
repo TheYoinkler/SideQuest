@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sq_ink">#FF0D0E17</color>
+    <color name="sq_lime">#FFC6F432</color>
+    <color name="ic_launcher_background">#FFC6F432</color>
+
+    <style name="Theme.SideQuest" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/sq_ink</item>
+        <item name="android:colorPrimary">@color/sq_ink</item>
+        <item name="android:colorAccent">@color/sq_lime</item>
+        <item name="android:statusBarColor">@color/sq_ink</item>
+        <item name="android:navigationBarColor">@color/sq_ink</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

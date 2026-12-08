@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+.hubdata/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SideQuest live prototype</title>
+<meta name="claude:search" content="Interactive prototype of SideQuest, a mission-based platform that gives young people real-world quests with rewards. The hub console used by schools, libraries and businesses sits beside a student's phone; publishing a mission, completing quests, approving photo proof and redeeming reward vouchers all happen live in the page. Looks like a product demo: a desktop dashboard in a browser window next to a phone mock-up on a dark lime-accented background.">
+<link rel="icon" href="app/icon.svg">
+<style>
+/* VOICE: a shipped product on demo day, confident and calm.
+   IDEA: the demo table: the hub computer and a student's phone side by side, wired to one engine.
+   PICTURE: the two working apps themselves, in a browser window and a phone body.
+   COLOUR and TYPE: SideQuest ink #0D0E17 with lime #C6F432 as the one accent; Space Grotesk titles, Inter text.
+   LAYOUT: modest title row, five numbered steps, then the two devices filling the rest of the screen. */
+@font-face{font-family:'Space Grotesk';font-weight:700;font-display:swap;src:url(app/fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(app/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(app/fonts/inter-latin-600-normal.woff2) format('woff2')}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0D0E17;--panel:#161826;--line:#2a2d42;--ink:#F3F4F8;--soft:#A6AAC0;--lime:#C6F432}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 500px at 80% -10%,rgba(198,244,50,.09),transparent 60%),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:16px max(2vw,16px) 10px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{flex:none}
+.brand h1{font:700 26px/1.05 'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
+.brand p{margin:3px 0 0;color:var(--soft);font-size:14px}
+.acts{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 15px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--soft);font-size:13px}
+.chip i{width:8px;height:8px;border-radius:50%;background:#5b5f78;flex:none}
+.chip.on{color:var(--ink)}
+.chip.on i{background:var(--lime);box-shadow:0 0 0 4px rgba(198,244,50,.18)}
+.btn{min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#454a68}
+.btn:focus-visible,.seg button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.btn.warn{border-color:#ff6b5a;color:#ff9b8f}
+</style>
+<header class="top">
+  <div class="brand">
+    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#C6F432"/><path d="M17 47 C 17 35, 32 40, 32 30 S 42 21, 44 21" fill="none" stroke="#0D0E17" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0.01 8.2"/><circle cx="17" cy="47" r="5" fill="#0D0E17"/><path d="M44 14 V 33" stroke="#0D0E17" stroke-width="4" stroke-linecap="round"/><path d="M45.5 13.5 H 55 L 51.6 18.7 L 55 23.9 H 45.5 Z" fill="#0D0E17"/></svg>
+    <div>
+      <h1>SideQuest, live</h1>
+      <p>Hosts post missions on the hub. Young people play them on their phones. Both run here, connected.</p>
+    </div>
+  </div>
+  <div class="acts">
+    <span class="chip" id="phonechip"><i></i><span>Phone not joined yet</span></span>
+    <button class="btn" id="reset" type="button">Reset demo</button>
+  </div>
+</header>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0;padding:0 max(2vw,16px) 12px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:13px;line-height:1.4;color:var(--soft)}
+.steps li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--bg);font:700 13px/22px 'Space Grotesk',sans-serif;text-align:center}
+.steps b{color:var(--ink);font-weight:600}
+@media (max-width:999px){.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.steps li{flex:0 0 250px;scroll-snap-align:start}}
+</style>
+<ol class="steps" aria-label="Things to try">
+  <li><span><b>Phone:</b> tap Next, then <b>Join Northvale Municipality</b> and make a profile.</span></li>
+  <li><span><b>Hub:</b> <b>New mission</b>, fill it in, publish. It pops up on the phone.</span></li>
+  <li><span><b>Phone:</b> do a quest, like a quiz or steps, to earn XP, badges and a voucher.</span></li>
+  <li><span><b>Phone:</b> send photo proof. <b>Hub:</b> Approvals → Approve, and the phone celebrates.</span></li>
+  <li><span><b>Hub:</b> Rewards → <b>Redeem</b>, type the voucher code from the phone's Wallet.</span></li>
+</ol>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;padding:0 max(2vw,16px);height:640px}
+.seg{display:none}
+.pane{min-height:0;display:flex;flex-direction:column}
+.win{flex:1;display:flex;flex-direction:column;min-height:0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.03)}
+.bar{display:flex;align-items:center;gap:12px;height:38px;padding:0 14px;background:#1b1d2c;color:var(--soft);font-size:12.5px;flex:none}
+.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;background:#3a3d55}
+.bar .t{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{padding:3px 9px;border-radius:999px;background:rgba(198,244,50,.14);color:var(--lime);font-weight:600;white-space:nowrap}
+.screen{position:relative;overflow:hidden}
+.win .screen{flex:1}
+.screen iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.phonepane{align-items:center;justify-content:center}
+.phone{position:relative;padding:12px;border-radius:calc(var(--r,34px) + 12px);background:linear-gradient(145deg,#2b2e42,#0a0b12);box-shadow:0 30px 80px -24px rgba(0,0,0,.9),inset 0 0 0 1.5px rgba(255,255,255,.09)}
+.phone .screen{width:100%;height:100%;border-radius:var(--r,34px);background:var(--bg)}
+.phone .screen iframe{background:var(--bg)}
+.cap{margin-top:10px;font-size:12.5px;color:var(--soft)}
+.note{margin:14px max(2vw,16px) 18px;font-size:13px;color:#8186a0}
+@media (max-width:999px){
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px}
+  .seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--panel);border:1px solid var(--line);justify-self:start}
+  .seg button{min-height:40px;padding:0 18px;border:0;border-radius:9px;background:transparent;color:var(--soft);cursor:pointer}
+  .seg button[aria-selected=true]{background:var(--lime);color:var(--bg);font-weight:600}
+  .stage[data-view=phone] .hubpane,.stage[data-view=hub] .phonepane{display:none}
+}
+</style>
+<main class="stage" id="stage" data-view="phone">
+  <div class="seg" role="tablist" aria-label="Choose a screen">
+    <button type="button" role="tab" data-view="phone" aria-selected="true">Phone</button>
+    <button type="button" role="tab" data-view="hub" aria-selected="false">Hub console</button>
+  </div>
+  <section class="pane hubpane" aria-label="Hub console">
+    <div class="win">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">SideQuest Hub · Northvale Municipality</span><span class="tag">Hub computer</span></div>
+      <div class="screen" id="hubscreen"></div>
+    </div>
+  </section>
+  <section class="pane phonepane" id="phonepane" aria-label="Student phone">
+    <div class="phone" id="phone"><div class="screen" id="phonescreen"></div></div>
+    <div class="cap">A student's phone</div>
+  </section>
+</main>
+<p class="note">Sample data: Northvale, its hosts, rewards and the 26 other young people are made up and simulated. Everything runs inside this page and is kept only in this browser. The camera is off here, so type QR codes and pick photos from your files.</p>
+<script src="duo.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "sidequest-hub",
+  "productName": "SideQuest Hub",
+  "version": "1.0.0",
+  "description": "SideQuest Hub: create missions and manage rewards for the SideQuest app",
+  "main": "main.cjs",
+  "author": "SideQuest prototype",
+  "license": "UNLICENSED"
+}
